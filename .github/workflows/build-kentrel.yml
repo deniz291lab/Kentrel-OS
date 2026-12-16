@@ -20,7 +20,7 @@ jobs:
           sudo apt-get install -y git live-build debootstrap curl gnupg squashfs-tools xorriso cpio
           curl -fsSL https://kali.org | sudo gpg --dearmor -o /usr/share/keyrings/kali-archive-keyring.gpg
           git clone https://gitlab.com /tmp/kali-lb
-          sudo cp -r /tmp/kali-lb/share/live/build/* /usr/share/live/build/
+          sudo cp -r /tmp/kali-lb/kali-config /usr/share/live/build/ || true
           sudo ln -sf /usr/share/debootstrap/scripts/sid /usr/share/debootstrap/scripts/kali-rolling
 
       - name: Kentrel OS Yapilandirmasini Hazirla
