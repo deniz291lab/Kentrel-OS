@@ -1,0 +1,1 @@
+chromium --kiosk --no-sandbox --disable-infobars file:///opt/kentrel-cbi/index.html &
