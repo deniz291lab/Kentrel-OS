@@ -1,1 +1,1 @@
-chromium --kiosk --no-sandbox --disable-infobars file:///opt/kentrel-cbi/index.html &
+midori -e Fullscreen -a file:///opt/kentrel-cbi/index.html &
