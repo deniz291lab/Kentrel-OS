@@ -5,44 +5,40 @@ on: [push]
 jobs:
   build-iso:
     runs-on: ubuntu-latest
+    container:
+      image: kalilinux/kali-rolling
+      options: --privileged
     steps:
       - name: Repo Dosyalarini Cek
         uses: actions/checkout@v4
 
-      - name: Disk Alani Ac
+      - name: Gerekli Paketleri Kur
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android
-          sudo apt-get clean
-
-      - name: Live-Build ve Kali Anahtarlarini Kur
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap curl gnupg
-          curl -fsSL https://kali.org | sudo gpg --dearmor -o /usr/share/keyrings/kali-archive-keyring.gpg
+          apt-get update
+          apt-get install -y live-build curl gnupg squashfs-tools xorriso cpio
 
       - name: Kentrel OS Yapilandirmasini Hazirla
         run: |
-          mkdir -p build_dir/config
-          cp -r config/* build_dir/config/ || true
-          cd build_dir
+          mkdir -p /build/config
+          cp -r config/* /build/config/ || true
+          cd /build
           lb config \
             --distribution kali-rolling \
             --archive-areas "main contrib non-free non-free-firmware" \
-            --mirror-bootstrap "http://kali.org" \
-            --mirror-chroot "http://kali.org" \
-            --mirror-binary "http://kali.org" \
-            --keyring-packages kali-archive-keyring \
+            --bootappend-live "boot=live components username=cbi hostname=kentrel-os" \
             --iso-application "Kentrel OS" \
             --iso-publisher "CBI Cyber Division" \
             --iso-volume "KENTREL_OS_CBI"
 
       - name: ISO Imajini Olustur
         run: |
-          cd build_dir
-          sudo lb build
+          cd /build
+          lb build
+          mkdir -p $GITHUB_WORKSPACE/output
+          cp /build/*.iso $GITHUB_WORKSPACE/output/Kentrel-OS-CBI-x64.iso
 
       - name: Kentrel OS ISO Dosyasini Yukle
         uses: actions/upload-artifact@v4
         with:
           name: Kentrel-OS-CBI-x64
-          path: build_dir/*.iso
+          path: output/Kentrel-OS-CBI-x64.iso
