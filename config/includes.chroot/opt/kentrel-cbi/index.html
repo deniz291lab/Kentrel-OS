@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KENTREL OS - CBI DATABASE</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; }
+  body { background-color: #060d18; color: #38bdf8; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { background: #0b192c; border-bottom: 2px solid #0284c7; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+  .badge { border: 2px solid #eab308; color: #eab308; padding: 5px 12px; font-weight: bold; letter-spacing: 2px; }
+  .grid { display: grid; grid-template-columns: 320px 1fr 350px; gap: 15px; padding: 15px; flex: 1; }
+  .panel { background: #0a1526; border: 1px solid #1e3a8a; padding: 15px; display: flex; flex-direction: column; }
+  .panel-title { color: #eab308; border-bottom: 1px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 12px; font-weight: bold; }
+  input { background: #040911; border: 1px solid #0284c7; color: #fff; padding: 10px; width: 100%; margin-bottom: 10px; }
+  button { background: #0284c7; color: #fff; border: none; padding: 10px; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 8px; }
+  button:hover { background: #0369a1; }
+  .log { background: #03070c; border: 1px solid #1e293b; flex: 1; padding: 10px; font-size: 13px; color: #22c55e; overflow-y: auto; white-space: pre-wrap; }
+  .suspect-box { border: 1px dashed #38bdf8; height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h2>CALIFORNIA BUREAU OF INVESTIGATION</h2>
+    <small>KENTREL OS v1.0 // SACRAMENTO HEADQUARTERS // SECURE NODE</small>
+  </div>
+  <div class="badge">CBI AUTHORIZED ACCESS</div>
+</header>
+
+<div class="grid">
+  <!-- SOL PANEL: KISI SORGU -->
+  <div class="panel">
+    <div class="panel-title">[ SUSPECT / CITIZEN LOOKUP ]</div>
+    <div class="suspect-box" id="photo">[ NO BIOMETRIC DATA ]</div>
+    <input type="text" id="searchInput" placeholder="Enter Name or Case ID (e.g. Red John)...">
+    <button onclick="searchDB()">SEARCH CBI ARCHIVE</button>
+    <div class="log" id="profileLog">Awaiting query...</div>
+  </div>
+
+  <!-- ORTA PANEL: AKTIF SORUSTURMA & HARITA -->
+  <div class="panel">
+    <div class="panel-title">[ ACTIVE CASE FILES & TRACE ]</div>
+    <div class="log" id="mainLog">
+[SYSTEM] Kentrel OS Kernel Loaded.
+[SYSTEM] Encrypted VPN Tunnel: ACTIVE (Sacramento)
+[NOTICE] Select a Kali Cyber Module on the right or query suspect database.
+-------------------------------------------------------------------------
+CASE #4092 - STATUS: OPEN - PRIORITY: HIGH
+LEAD AGENT: T. LISBON / CONSULTANT: P. JANE
+    </div>
+  </div>
+
+  <!-- SAG PANEL: KALI SIBER ARACLAR -->
+  <div class="panel">
+    <div class="panel-title">[ CBI CYBER DIVISION TOOLS ]</div>
+    <button onclick="runTool('NMAP NETWORK SCANNER')">LAUNCH NMAP TRACE</button>
+    <button onclick="runTool('WIRESHARK PACKET SNIFFER')">PACKET INTERCEPT (WIRESHARK)</button>
+    <button onclick="runTool('SQLMAP DB EXTRACTOR')">DATABASE BREACH (SQLMAP)</button>
+    <button onclick="runTool('HYDRA PASSWORD CRACKER')">DECRYPT CREDENTIALS (HYDRA)</button>
+    <div class="panel-title" style="margin-top:15px;">[ SYSTEM STATUS ]</div>
+    <div class="log" style="flex:0.5;">CPU: ONLINE
+RAM: SECURE
+FIREWALL: ENFORCED</div>
+  </div>
+</div>
+
+<script>
+  function searchDB() {
+    const q = document.getElementById('searchInput').value.toUpperCase();
+    const pLog = document.getElementById('profileLog');
+    const photo = document.getElementById('photo');
+    if(!q) return;
+    photo.innerHTML = "[ MATCH FOUND: " + q + " ]";
+    photo.style.color = "#eab308";
+    pLog.innerText = "NAME: " + q + "\nSTATUS: PERSON OF INTEREST\nCLEARANCE: LEVEL 4\nNOTES: Cross-referenced with Sacramento & Napa County records.";
+  }
+  function runTool(tool) {
+    const mLog = document.getElementById('mainLog');
+    mLog.innerText += "\n\n[EXEC] Initializing " + tool + "...\n[OK] Module ready in background terminal (Press ALT+T for raw shell).";
+    mLog.scrollTop = mLog.scrollHeight;
+  }
+</script>
+</body>
+</html>
