@@ -1,0 +1,48 @@
+name: Kentrel OS ISO Derleyici
+
+on: [push]
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo Dosyalarini Cek
+        uses: actions/checkout@v4
+
+      - name: Disk Alani Ac
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android
+          sudo apt-get clean
+
+      - name: Live-Build ve Kali Anahtarlarini Kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap curl gnupg
+          curl -fsSL https://kali.org | sudo gpg --dearmor -o /usr/share/keyrings/kali-archive-keyring.gpg
+
+      - name: Kentrel OS Yapilandirmasini Hazirla
+        run: |
+          mkdir -p build_dir/config
+          cp -r config/* build_dir/config/ || true
+          cd build_dir
+          lb config \
+            --distribution kali-rolling \
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --mirror-bootstrap "http://kali.org" \
+            --mirror-chroot "http://kali.org" \
+            --mirror-binary "http://kali.org" \
+            --keyring-packages kali-archive-keyring \
+            --iso-application "Kentrel OS" \
+            --iso-publisher "CBI Cyber Division" \
+            --iso-volume "KENTREL_OS_CBI"
+
+      - name: ISO Imajini Olustur
+        run: |
+          cd build_dir
+          sudo lb build
+
+      - name: Kentrel OS ISO Dosyasini Yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kentrel-OS-CBI-x64
+          path: build_dir/*.iso
